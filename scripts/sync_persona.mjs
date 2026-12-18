@@ -2,8 +2,8 @@
 // sync_persona.mjs — Persona 3 Reload profile sync.
 //
 // Regenerates, with zero npm dependencies:
-//   assets/phase.svg      day-phase pill for UTC+5 (Tashkent)
-//   assets/calendar.svg   P3R-style date strip: weekday, date and moon phase (UTC+5)
+//   assets/phase.svg      day-phase pill for UTC+3
+//   assets/calendar.svg   P3R-style date strip: weekday, date and moon phase (UTC+3)
 //   assets/telemetry.svg  GitHub stats via GraphQL (repos / stars / contributions / streak)
 //   assets/activity.svg   contribution heatmap, last 38 weeks
 //   assets/languages.svg  top languages by code size across public repos
@@ -26,7 +26,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.join(ROOT, 'assets');
 const README = path.join(ROOT, 'README.md');
 
-const TZ_OFFSET_HOURS = 5; // UTC+5, Tashkent
+const TZ_OFFSET_HOURS = 3; // UTC+3
+const TZ_LABEL = `UTC+${TZ_OFFSET_HOURS}`;
 const BOT_NAME = 'velvet-bot';
 const HERO = 'Evgenii';
 const HEATMAP_WEEKS = 38;
@@ -41,7 +42,7 @@ function git(args) {
   }
 }
 
-/** Shift a Date into UTC+5 wall-clock; read the result with the getUTC* methods. */
+/** Shift a Date into UTC+3 wall-clock; read the result with the getUTC* methods. */
 const toLocal = (date) => new Date(date.getTime() + TZ_OFFSET_HOURS * 3600 * 1000);
 const isoDay = (date) => toLocal(date).toISOString().slice(0, 10);
 
@@ -65,8 +66,8 @@ export function phaseFor(date = new Date()) {
 }
 
 export function phaseSvg(phase) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="250" height="44" viewBox="0 0 250 44" role="img" aria-label="Phase: ${esc(phase.name)} (UTC+5)">
-  <title>PHASE // ${esc(phase.name)} · UTC+5</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="250" height="44" viewBox="0 0 250 44" role="img" aria-label="Phase: ${esc(phase.name)} (${TZ_LABEL})">
+  <title>PHASE // ${esc(phase.name)} · ${TZ_LABEL}</title>
   <rect width="250" height="44" fill="${C.void}"/>
   <g transform="translate(14 6) skewX(-12)">
     <rect x="4" y="4" width="212" height="30" fill="${phase.color}" opacity="0.35"/>
@@ -126,7 +127,7 @@ export function calendarSvg(date = new Date()) {
   const ink = full ? C.white : C.sky;
   const lit = moonLitPath(0, 0, 10, p);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="372" height="44" viewBox="0 0 372 44" role="img" aria-label="${esc(`${day} ${md}, ${name}`)}">
-  <title>${esc(`${day} ${md} (UTC+5) // ${name}`)}</title>
+  <title>${esc(`${day} ${md} (${TZ_LABEL}) // ${name}`)}</title>
   <rect width="372" height="44" fill="${C.void}"/>
   ${skewed(
     14,
@@ -290,7 +291,7 @@ export function telemetrySvg(stats, dateISO) {
     <rect width="300" height="24" fill="${headFill}"/>
     <text x="150" y="17" text-anchor="middle" font-family="${MONO}" font-size="13" font-weight="800" letter-spacing="2" fill="${headInk}">${headText}</text>
   </g>
-  <text x="764" y="40" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1" fill="${C.sky}">SYNC ${esc(dateISO)} · UTC+5</text>
+  <text x="764" y="40" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1" fill="${C.sky}">SYNC ${esc(dateISO)} · ${TZ_LABEL}</text>
 ${tileSvg}
   <text x="36" y="167" font-family="${MONO}" font-size="11" letter-spacing="1" fill="${live ? C.sky : C.violet}">${footText}</text>
   ${frame(800, 176)}

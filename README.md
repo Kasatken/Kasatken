@@ -4,12 +4,12 @@
 
 <br />
 
-<img src="assets/phase.svg" alt="Current phase of the day (UTC+5)" height="44" />
-<img src="assets/calendar.svg" alt="Today's date and moon phase (UTC+5)" height="44" />
+<img src="assets/phase.svg" alt="Current phase of the day (UTC+3)" height="44" />
+<img src="assets/calendar.svg" alt="Today's date and moon phase (UTC+3)" height="44" />
 
 <br />
 
-**`STATUS: ONLINE`** · **`ARCANA: FOOL`** · **`NODE: TASHKENT / UTC+5`**
+**`STATUS: ONLINE`** · **`NODE: UTC+3`**
 
 <img src="assets/ui/divider.svg" alt="" width="800" />
 
@@ -57,9 +57,21 @@
 
 <img src="assets/ui/divider.svg" alt="" width="800" />
 
-<img src="assets/ui/h-fusion.svg" alt="04 PERSONA FUSION" width="800" />
+<img src="assets/ui/h-social.svg" alt="04 SOCIAL LINKS" width="800" />
 
-<img src="assets/ui/fusion.svg" alt="Fusion recipes — TypeScript + React = Typed Interface · NestJS + GraphQL + Prisma = Schema Reaper · Docker + Nginx + Linux = Fortress Node · Tailscale + Linux + Docker = Velvet Mesh" width="800" />
+<sub>Rank — насколько близка эта связь.</sub>
+
+<a href="https://t.me/EvgeniyKasatkin"><img src="assets/ui/link-telegram.svg" alt="Telegram — @EvgeniyKasatkin, rank MAX" width="800" /></a>
+
+<a href="https://pocketsecret-demo.vercel.app/app"><img src="assets/ui/link-pocket-secretary.svg" alt="Карманный секретарь — pocketsecret-demo.vercel.app/app, rank 8" width="800" /></a>
+
+<a href="https://geexxy-site-kappa.vercel.app"><img src="assets/ui/link-geexxy.svg" alt="GEEXXY — geexxy-site-kappa.vercel.app, rank 5" width="800" /></a>
+
+<a href="https://graphway-game.ru"><img src="assets/ui/link-graphway.svg" alt="Graphway — graphway-game.ru, rank 4" width="800" /></a>
+
+<a href="https://github.com/Kasatken"><img src="assets/ui/link-github.svg" alt="GitHub — github.com/Kasatken, rank 6" width="800" /></a>
+
+<a href="https://edu.youcreator.ru"><img src="assets/ui/link-youcreator.svg" alt="YouCreator — edu.youcreator.ru, rank MAX, arc complete" width="800" /></a>
 
 <img src="assets/ui/divider.svg" alt="" width="800" />
 
@@ -75,7 +87,7 @@
 
 <img src="https://img.shields.io/github/followers/Kasatken?style=for-the-badge&logo=github&logoColor=00D2FF&labelColor=091326&color=00D2FF" alt="GitHub followers" />
 <img src="https://img.shields.io/github/last-commit/Kasatken/Kasatken?style=for-the-badge&logo=git&logoColor=00D2FF&labelColor=091326&color=00D2FF" alt="Last commit" />
-<img src="https://img.shields.io/badge/NODE-TASHKENT%20%2F%20UTC%2B5-FFFFFF?style=for-the-badge&labelColor=091326" alt="Node: Tashkent / UTC+5" />
+<img src="https://img.shields.io/badge/NODE-UTC%2B3-FFFFFF?style=for-the-badge&labelColor=091326" alt="Node: UTC+3" />
 
 <img src="assets/ui/divider.svg" alt="" width="800" />
 
@@ -84,7 +96,7 @@
 </div>
 
 <!-- BATTLE_LOG:START -->
-> **Evgenii** used `[git push]` — 0 critical hits taken · `085194b` · 2026-12-18
+> **Evgenii** used `[git push]` — 0 critical hits taken · `3f3fc0d` · 2026-12-18
 <!-- BATTLE_LOG:END -->
 
 <div align="center">
@@ -94,11 +106,11 @@
 <br /><br />
 
 <details>
-<summary><sub>🔑 VELVET ROOM</sub></summary>
+<summary><sub>✦</sub></summary>
 
 <br />
 
-<img src="assets/ui/velvet-room.svg" alt="Velvet Room — the contract is signed, take your time" width="800" />
+<img src="assets/ui/velvet-room.svg" alt="Take your time" width="800" />
 
 </details>
 

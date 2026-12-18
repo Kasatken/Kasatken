@@ -87,8 +87,8 @@ function statusCard() {
       <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="60s" repeatCount="indefinite"/>
     </circle>
     ${ticks}
-    <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-family="${SANS}" font-size="64" font-weight="900" fill="${C.white}">0</text>
-    <text x="${cx}" y="${cy + 44}" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="700" letter-spacing="3" fill="${C.cyan}">THE FOOL</text>
+    <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-family="${SANS}" font-size="44" font-weight="900" fill="${C.white}">+3</text>
+    <text x="${cx}" y="${cy - 14}" text-anchor="middle" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="4" fill="${C.cyan}">UTC</text>
   </g>
   ${frame(800, 190)}`;
   return svgDoc({
@@ -176,80 +176,133 @@ function queue() {
   });
 }
 
-// ───────────────────────── persona fusion ─────────────────────────
+// ───────────────────────── social links ─────────────────────────
 
-function fusion() {
-  const recipes = [
-    ['TypeScript', 'React', 'Typed Interface', "UI that doesn't lie about its props"],
-    ['NestJS', 'GraphQL + Prisma', 'Schema Reaper', 'one schema from DB to client'],
-    ['Docker', 'Nginx + Linux', 'Fortress Node', 'reproducible, self-hosted, proxied'],
-    ['Tailscale', 'Linux + Docker', 'Velvet Mesh', 'private network for the Home Lab'],
-  ];
-  const rows = recipes
-    .map(([a, b, result, tagline], i) => {
-      const y = 16 + i * 66;
-      return skewed(
-        60,
-        y,
-        plate({ w: 130, h: 46, fill: C.navy, stroke: C.sky, shadow: C.sky, shadowOpacity: 0.25 }) +
-          `<text x="65" y="29" text-anchor="middle" font-family="${TEXT}" font-size="16" font-weight="800" fill="${C.white}">${esc(a)}</text>` +
-          `<text x="147" y="32" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="900" fill="${C.cyan}">+</text>` +
-          plate({ x: 164, w: 200, h: 46, fill: C.navy, stroke: C.sky, shadow: C.sky, shadowOpacity: 0.25 }) +
-          `<text x="264" y="29" text-anchor="middle" font-family="${TEXT}" font-size="16" font-weight="800" fill="${C.white}">${esc(b)}</text>` +
-          `<polygon points="374,15 392,15 392,8 406,23 392,38 392,31 374,31" fill="${C.cyan}"/>` +
-          plate({ x: 414, w: 300, h: 46, fill: C.cyan, shadow: C.white, shadowOpacity: 0.25 }) +
-          `<text x="432" y="21" font-family="${SANS}" font-size="16" font-weight="900" letter-spacing="1" fill="${C.void}">${esc(result.toUpperCase())}</text>` +
-          `<text x="432" y="38" font-family="${TEXT}" font-size="12" font-weight="600" fill="${C.navy}">${esc(tagline)}</text>`,
-      );
-    })
-    .join('\n  ');
-  const body = `  <rect width="800" height="282" fill="url(#bg)"/>
-  <polygon points="640,0 800,0 800,282 560,282" fill="${C.deep}" opacity="0.45"/>
-  ${rows}
-  ${frame(800, 282, 0.25)}`;
+export const SOCIAL_LINKS = [
+  {
+    file: 'link-telegram.svg',
+    name: 'Telegram',
+    url: 'https://t.me/EvgeniyKasatkin',
+    shown: '@EvgeniyKasatkin · t.me/EvgeniyKasatkin',
+    rank: 'MAX',
+    text: 'Главный канал связи. Пиши по работе, проектам и сотрудничеству.',
+  },
+  {
+    file: 'link-pocket-secretary.svg',
+    name: 'Карманный секретарь',
+    url: 'https://pocketsecret-demo.vercel.app/app',
+    shown: 'pocketsecret-demo.vercel.app/app',
+    rank: 8,
+    text: 'ИИ-планировщик с геймификацией. «Планируем человека, а не задачи». Победитель Demo Day Junior, финалист ASI.',
+  },
+  {
+    file: 'link-geexxy.svg',
+    name: 'GEEXXY',
+    url: 'https://geexxy-site-kappa.vercel.app',
+    shown: 'geexxy-site-kappa.vercel.app',
+    rank: 5,
+    text: 'Агентство, которое мы собрали с друзьями: сайты, боты, ИИ-агенты для бизнеса. Сайт агентства делал я.',
+  },
+  {
+    file: 'link-graphway.svg',
+    name: 'Graphway',
+    url: 'https://graphway-game.ru',
+    shown: 'graphway-game.ru',
+    rank: 4,
+    text: 'Образовательная игра для изучения математики.',
+  },
+  {
+    file: 'link-github.svg',
+    name: 'GitHub',
+    url: 'https://github.com/Kasatken',
+    shown: 'github.com/Kasatken',
+    rank: 6,
+    text: 'Пет-проекты. Почти всё закрыто, открыт MusicDownloader: загрузчик музыки и видео на Node.js с поддержкой Rutube.',
+  },
+  {
+    file: 'link-youcreator.svg',
+    name: 'YouCreator',
+    url: 'https://edu.youcreator.ru',
+    shown: 'edu.youcreator.ru',
+    rank: 'MAX',
+    done: true,
+    text: 'Платформа с ИИ-агентами. Fullstack-разработчик с января 2024 по июль 2026.',
+  },
+];
+
+function wrap(text, max) {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    if (line && (line + ' ' + word).length > max) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? line + ' ' + word : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function socialLink({ name, shown, rank, text, done }) {
+  const max = rank === 'MAX';
+  const level = max ? 10 : rank;
+  const pips = Array.from({ length: 10 }, (_, i) => {
+    const on = i < level;
+    return `<rect x="${556 + i * 13}" y="16" width="9" height="14" fill="${on ? (max ? C.white : C.cyan) : C.deep}"${on ? '' : ` stroke="${C.cyan}" stroke-opacity="0.3"`}/>`;
+  }).join('');
+  const lines = wrap(text, 76)
+    .map((l, i) => `<text x="138" y="${70 + i * 18}" font-family="${TEXT}" font-size="13" font-weight="500" fill="${C.white}" fill-opacity="0.88">${esc(l)}</text>`)
+    .join('');
+  const tag = done
+    ? plate({ x: 360, y: 14, w: 124, h: 20, fill: C.violet, shadow: C.violet, shadowOpacity: 0.4 }) +
+      `<text x="422" y="28" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="800" letter-spacing="2" fill="${C.white}">ARC COMPLETE</text>`
+    : '';
+  const body = `  <rect width="800" height="124" fill="url(#bg)"/>
+  ${skewed(
+    48,
+    12,
+    plate({ w: 110, h: 96, fill: max ? C.white : C.cyan, shadow: C.cyan, shadowOpacity: 0.4 }) +
+      `<text x="55" y="28" text-anchor="middle" font-family="${MONO}" font-size="11" font-weight="800" letter-spacing="3" fill="${C.void}">RANK</text>` +
+      `<text x="55" y="72" text-anchor="middle" font-family="${SANS}" font-size="${max ? 30 : 44}" font-weight="900" fill="${C.void}">${rank}</text>` +
+      plate({ x: 110, w: 600, h: 96, fill: C.navy, stroke: C.cyan }) +
+      `<text x="138" y="32" font-family="${SANS}" font-size="20" font-weight="900" fill="${C.white}">${esc(name)}</text>` +
+      `<text x="138" y="50" font-family="${MONO}" font-size="12" font-weight="700" fill="${C.sky}">${esc(shown)}</text>` +
+      pips +
+      tag +
+      lines,
+  )}
+  ${frame(800, 124, 0.25)}`;
   return svgDoc({
     width: 800,
-    height: 282,
-    title: 'Persona fusion',
-    desc: recipes.map(([a, b, r]) => `${a} + ${b} = ${r}`).join('. '),
+    height: 124,
+    title: `${name} — rank ${rank}`,
+    desc: `${name}, ${shown}. ${text}`,
     defs: bgGradient(),
     body,
   });
 }
 
-// ───────────────────────── velvet room footer ─────────────────────────
+// ───────────────────────── velvet room footer (stars only) ─────────────────────────
 
 function velvetRoom() {
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const stars = Array.from({ length: 36 }, () => {
+  const stars = Array.from({ length: 46 }, () => {
     const r = (rnd() * 1.4 + 0.5).toFixed(1);
-    return `<circle cx="${(rnd() * 800).toFixed(0)}" cy="${(rnd() * 150).toFixed(0)}" r="${r}" fill="${rnd() > 0.5 ? C.white : C.sky}" opacity="${(rnd() * 0.5 + 0.2).toFixed(2)}"/>`;
+    return `<circle cx="${(rnd() * 800).toFixed(0)}" cy="${(rnd() * 120).toFixed(0)}" r="${r}" fill="${rnd() > 0.5 ? C.white : C.sky}" opacity="${(rnd() * 0.5 + 0.2).toFixed(2)}"/>`;
   }).join('');
-  const body = `  <rect width="800" height="150" fill="url(#bg)"/>
+  const body = `  <rect width="800" height="120" fill="url(#bg)"/>
   ${stars}
-  <g transform="translate(72 82) rotate(-24)">
-    <circle r="26" fill="none" stroke="${C.cyan}" stroke-width="7"/>
-    <circle r="9" fill="${C.cyan}" opacity="0.35"/>
-    <rect x="26" y="-3.5" width="112" height="7" fill="${C.cyan}"/>
-    <rect x="102" y="3.5" width="7" height="16" fill="${C.cyan}"/>
-    <rect x="118" y="3.5" width="7" height="11" fill="${C.cyan}"/>
-    <animateTransform attributeName="transform" type="rotate" values="-24 0 0;-20 0 0;-24 0 0" dur="6s" repeatCount="indefinite" additive="sum"/>
-  </g>
   ${skewed(
-    300,
-    84,
-    `<text x="5" y="5" font-family="${SANS}" font-size="52" font-weight="900" fill="${C.cyan}" textLength="420" lengthAdjust="spacingAndGlyphs">VELVET ROOM</text>` +
-      `<text font-family="${SANS}" font-size="52" font-weight="900" fill="${C.white}" textLength="420" lengthAdjust="spacingAndGlyphs">VELVET ROOM</text>`,
+    400 + 26,
+    76,
+    `<text x="5" y="5" text-anchor="middle" font-family="${SANS}" font-size="40" font-weight="900" fill="${C.cyan}" textLength="400" lengthAdjust="spacingAndGlyphs">TAKE YOUR TIME</text>` +
+      `<text text-anchor="middle" font-family="${SANS}" font-size="40" font-weight="900" fill="${C.white}" textLength="400" lengthAdjust="spacingAndGlyphs">TAKE YOUR TIME</text>`,
   )}
-  ${skewed(
-    300,
-    98,
-    plate({ w: 400, h: 24, fill: C.deep, stroke: C.cyan, shadowOpacity: 0.3 }) +
-      `<text x="200" y="17" text-anchor="middle" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="2" fill="${C.sky}">THE CONTRACT IS SIGNED // TAKE YOUR TIME</text>`,
-  )}
-  ${frame(800, 150)}`;
-  return svgDoc({ width: 800, height: 150, title: 'Velvet Room', desc: 'The contract is signed. Take your time.', defs: bgGradient(), body });
+  ${frame(800, 120)}`;
+  return svgDoc({ width: 800, height: 120, title: 'Take your time', defs: bgGradient(), body });
 }
 
 // ───────────────────────── write ─────────────────────────
@@ -259,13 +312,13 @@ const files = {
   'h-status.svg': header('01', 'STATUS SCREEN', 'PERSONA PROFILE'),
   'h-compendium.svg': header('02', 'COMPENDIUM', 'SOCIAL STATS & STACK'),
   'h-queue.svg': header('03', 'REQUESTS', 'ACTIVE QUEUE'),
-  'h-fusion.svg': header('04', 'PERSONA FUSION', 'STACK RECIPES'),
+  'h-social.svg': header('04', 'SOCIAL LINKS', 'BONDS & CONTACTS'),
   'h-telemetry.svg': header('05', 'TELEMETRY', 'LIVE LINK'),
   'h-battle.svg': header('06', 'BATTLE LOG', 'LATEST COMMIT'),
   'status.svg': statusCard(),
   'stats.svg': statBars(),
   'queue.svg': queue(),
-  'fusion.svg': fusion(),
+  ...Object.fromEntries(SOCIAL_LINKS.map((l) => [l.file, socialLink(l)])),
   'velvet-room.svg': velvetRoom(),
 };
 
