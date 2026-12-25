@@ -1,0 +1,42 @@
+name: profile
+
+on:
+  schedule:
+    # Every hour. Minute 23, because GitHub delays jobs queued at the top of the hour the most.
+    - cron: '23 * * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/**', 'profile.config.mjs', '.github/workflows/profile.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build.mjs
+      - name: Commit if the page changed
+        run: |
+          git add -A assets data README.md
+          if git diff --cached --quiet; then
+            echo "Nothing new"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Обновить профиль"
+          git pull --rebase
+          git push

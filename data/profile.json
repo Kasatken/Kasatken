@@ -1,0 +1,25 @@
+{
+  "commits": [
+    {
+      "name": "Прогноз цитирований",
+      "message": "Draw the pipeline diagram as an SVG",
+      "date": "2026-12-24T10:11:28Z"
+    },
+    {
+      "name": "Слепая зона",
+      "message": "README: ссылка на живой сайт",
+      "date": "2026-12-24T09:39:26Z"
+    },
+    {
+      "name": "Погода PX",
+      "message": "Add MIT license",
+      "date": "2026-12-23T14:22:33Z"
+    },
+    {
+      "name": "Tender Agent",
+      "message": "Analyze tender documentation with a model through OpenRouter",
+      "date": "2026-12-18T07:03:15Z"
+    }
+  ],
+  "fresh": []
+}

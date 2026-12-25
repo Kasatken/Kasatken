@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="16" viewBox="0 0 800 16" role="img" aria-labelledby="a1641224942-t">
-  <title id="a1641224942-t">Divider</title>
-  <rect width="800" height="16" fill="#060c18"/>
-  <rect x="0" y="7" width="800" height="2" fill="#00D2FF" opacity="0.18"/>
-  <rect x="0" y="7" width="330" height="2" fill="#00D2FF" opacity="0.6"/>
-  <rect x="470" y="7" width="330" height="2" fill="#00D2FF" opacity="0.6"/>
-  <g transform="translate(354 0) skewX(-12)"><rect width="22" height="16" fill="#00D2FF"/><rect x="28" width="22" height="16" fill="#FFFFFF"/><rect x="56" width="22" height="16" fill="#38BDF8"/><rect x="84" width="22" height="16" fill="#7C3AED"/></g>
-</svg>
