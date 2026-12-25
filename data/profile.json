@@ -11,14 +11,19 @@
       "date": "2026-12-24T09:39:26Z"
     },
     {
+      "name": "Узнать без ФИО",
+      "message": "Исследование: можно ли узнать человека по тексту без ФИО",
+      "date": "2026-12-24T09:15:37Z"
+    },
+    {
       "name": "Погода PX",
       "message": "Add MIT license",
       "date": "2026-12-23T14:22:33Z"
     },
     {
-      "name": "Tender Agent",
-      "message": "Analyze tender documentation with a model through OpenRouter",
-      "date": "2026-12-18T07:03:15Z"
+      "name": "Vigil",
+      "message": "Retake the monitor page and response chart screenshots",
+      "date": "2026-12-18T07:29:55Z"
     }
   ],
   "fresh": []
