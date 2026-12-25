@@ -6,8 +6,8 @@
 export const user = 'Kasatken';
 
 export const hero = {
-  name: 'EVGENII',
-  role: 'Касаткин. Fullstack-разработчик',
+  name: 'KASATKEN',
+  role: 'Fullstack-разработчик',
   line: 'Продукты на TypeScript, исследования на Python',
 };
 
@@ -84,12 +84,6 @@ export const work = [
     text: 'Агентство, которое мы собрали с друзьями: сайты, боты, ИИ-агенты. Сайт агентства делал я.',
     url: 'https://geexxy-site-kappa.vercel.app',
     tone: 'cyan',
-  },
-  {
-    title: 'Graphway',
-    text: 'Образовательная игра для изучения математики.',
-    url: 'https://graphway-game.ru',
-    tone: 'deep',
   },
 ];
 
