@@ -1,9 +1,9 @@
 {
   "commits": [
     {
-      "name": "Карманный секретарь",
-      "message": "Дни, названные вслух, и уточнение без тире",
-      "date": "2026-12-25T10:53:51Z"
+      "name": "PocketSecretaryLLM",
+      "message": "README: ссылка на живое демо",
+      "date": "2026-12-26T11:43:17Z"
     },
     {
       "name": "Tender Agent",
@@ -26,5 +26,11 @@
       "date": "2026-12-24T09:15:37Z"
     }
   ],
-  "fresh": []
+  "fresh": [
+    {
+      "title": "PocketSecretaryLLM",
+      "text": "AI-планировщик поверх Google Календаря: простые фразы разбирают правила на Go за микросекунды, сложные уходят в LLM",
+      "url": "https://github.com/Kasatken/PocketSecretaryLLM"
+    }
+  ]
 }
