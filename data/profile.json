@@ -1,6 +1,11 @@
 {
   "commits": [
     {
+      "name": "Слепая зона",
+      "message": "README и сайт: третья ступень",
+      "date": "2026-12-28T09:22:21Z"
+    },
+    {
       "name": "PocketSecretaryLLM",
       "message": "README: ссылка на живое демо",
       "date": "2026-12-26T11:43:17Z"
@@ -14,11 +19,6 @@
       "name": "Прогноз цитирований",
       "message": "Draw the pipeline diagram as an SVG",
       "date": "2026-12-24T10:11:28Z"
-    },
-    {
-      "name": "Слепая зона",
-      "message": "README: ссылка на живой сайт",
-      "date": "2026-12-24T09:39:26Z"
     },
     {
       "name": "Узнать без ФИО",
