@@ -1,6 +1,11 @@
 {
   "commits": [
     {
+      "name": "Tender Agent",
+      "message": "Find words in any grammatical form",
+      "date": "2026-12-29T11:06:56Z"
+    },
+    {
       "name": "Слепая зона",
       "message": "Заметка: исправленный PDF, исходный текст, перевод и материалы для VSX",
       "date": "2026-12-28T17:18:19Z"
@@ -9,11 +14,6 @@
       "name": "PocketSecretaryLLM",
       "message": "README: ссылка на живое демо",
       "date": "2026-12-26T11:43:17Z"
-    },
-    {
-      "name": "Tender Agent",
-      "message": "Ship unpdf with the repository",
-      "date": "2026-12-25T08:26:34Z"
     },
     {
       "name": "Прогноз цитирований",
