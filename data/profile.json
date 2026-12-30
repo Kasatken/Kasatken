@@ -28,6 +28,11 @@
   ],
   "fresh": [
     {
+      "title": "HabitTracker",
+      "text": "Интерактивный веб сайт для отслеживания и контроля своих привычек",
+      "url": "https://github.com/Kasatken/HabitTracker"
+    },
+    {
       "title": "PocketSecretaryLLM",
       "text": "AI-планировщик поверх Google Календаря: простые фразы разбирают правила на Go за микросекунды, сложные уходят в LLM",
       "url": "https://github.com/Kasatken/PocketSecretaryLLM"
