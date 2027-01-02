@@ -2,8 +2,8 @@
   "commits": [
     {
       "name": "HabitTracker",
-      "message": "fix: сборка переживает обрыв сети",
-      "date": "2027-01-01T20:53:17Z"
+      "message": "fix: бот называет настройку, которой не хватает",
+      "date": "2027-01-01T21:30:28Z"
     },
     {
       "name": "PocketSecretaryLLM",
